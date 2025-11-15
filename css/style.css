@@ -1,13 +1,47 @@
 :root{
     --color-fondo: #f0f6f7;
     --color-links: #0b0e29;
+    --color-text: black;
     --color-links-hover: #26329b;
     --color-boton-form: #4480b8;
     --color-tarjetas-form: #dde4e7;
-    --color-bordes: #002c55;
+    --color-bordes: #b8bcc0;
     --color-bordes-hover: #72a8db;
     --color-footer: #252738;
+    --color-footer-text: #f0f6f7;
 }
+
+.darkmode{
+    --color-fondo: #181a1b;
+    --color-links: #e1e2f1;
+    --color-text: #f0f6f7;
+    --color-links-hover: #90abcd;
+    --color-boton-form: #4480b8;
+    --color-tarjetas-form: #2e373a;
+    --color-bordes: #256199;
+    --color-bordes-hover: #72a8db;
+    --color-footer: #252738;
+    --color-footer-text: #f0f6f7;
+}
+
+#tema{
+    background-color: var(--color-boton-form);
+    padding: 10px;
+    border-radius: 50%;
+}
+
+#tema img:last-child{
+    display: none;
+}
+
+.darkmode #tema img:first-child{
+    display: none;
+}
+
+.darkmode #tema img:last-child{
+    display: block;
+}
+
 
 * {
     padding: 0px;
@@ -17,6 +51,7 @@
 body{ 
     background-color: var(--color-fondo); 
     font-family: Arial, Helvetica, sans-serif;
+    color: var(--color-text)
 }
 
 header{ height: 50px; padding: 20px; } 
@@ -118,14 +153,16 @@ form{
     background-color: var(--color-tarjetas-form);
     padding: 20px;
     border-radius: 20px;
-}
-
-form label, form input{
-    margin: 10px 10px 10px 0px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
 }
 
 form input{
     border-radius: 5px;
+    height: 15px;
+    padding: 10px;
     border: 1px solid var(--color-bordes);
 }
 
@@ -142,6 +179,15 @@ form #submit{
 
 #submit:hover{
     background-color: var(--color-bordes-hover);
+}
+
+.error{
+    border: 1px solid red;
+}
+
+.msjerror{
+    font-size: 11px;
+    color: red;
 }
 
 .cont-interno{
@@ -177,7 +223,7 @@ footer{
     width: 100%;
     padding: 40px;
     background-color: var(--color-footer);
-    color: var(--color-fondo);
+    color: var(--color-footer-text);
 }
 
 @media screen  and (max-width: 780px){
